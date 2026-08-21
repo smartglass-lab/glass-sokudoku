@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Meta Ray-Ban Display 用のRSVP速読トレーナー。青空文庫の名文を視点を動かさず1チャンクずつ高速表示し、←→で速度をリアルタイム調整しながら読む速さを鍛えます。">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>グラス速読 — Glass Sokudoku</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ホーム（作品選択） -->
+    <div id="home" class="screen">
+      <header class="header">
+        <h1>グラス速読</h1>
+        <span class="header-meta" id="home-meta">RSVP</span>
+      </header>
+      <div class="content home-content">
+        <p class="home-lead">視点を動かさず、ことばが目に飛び込んでくる。<br>↑↓で作品を選んでタップ、←→で読みながら速度調整。</p>
+        <div class="text-list" id="text-list"></div>
+        <button class="ghost-btn focusable" data-action="settings">⚙ せってい</button>
+      </div>
+    </div>
+
+    <!-- 速読中 -->
+    <div id="reading" class="screen hidden">
+      <header class="header slim">
+        <h1 id="reading-title">作品名</h1>
+        <span class="header-meta speed-meta" id="speed-meta">６００字/分</span>
+      </header>
+      <div class="content reading-content">
+        <div class="rsvp-stage focusable" data-action="pause" tabindex="0" id="rsvp-stage">
+          <div class="rsvp-guide top" aria-hidden="true"></div>
+          <div class="rsvp-word" id="rsvp-word">　</div>
+          <div class="rsvp-guide bottom" aria-hidden="true"></div>
+        </div>
+        <div class="speed-hint">←ゆっくり　　はやく→　（タップで一時停止）</div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div id="pause-overlay" class="pause-overlay hidden">
+        <div class="pause-box">
+          <p class="pause-title">一時停止中</p>
+          <button class="menu-btn focusable" data-action="resume">▶ つづける</button>
+          <button class="menu-btn focusable" data-action="restart">↻ さいしょから</button>
+          <button class="menu-btn focusable" data-action="quit">■ やめてもどる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 結果 -->
+    <div id="result" class="screen hidden">
+      <header class="header">
+        <h1>読了！</h1>
+        <span class="header-meta" id="result-title">作品名</span>
+      </header>
+      <div class="content">
+        <div class="result-main">
+          <div class="result-speed" id="result-speed">６００</div>
+          <div class="result-speed-label">字/分（平均）</div>
+          <p class="result-best" id="result-best"></p>
+        </div>
+        <div class="result-grid">
+          <div class="result-cell"><span class="rc-value" id="result-chars">0字</span><span class="rc-label">文字数</span></div>
+          <div class="result-cell"><span class="rc-value" id="result-time">0:00</span><span class="rc-label">読了時間</span></div>
+          <div class="result-cell"><span class="rc-value" id="result-count">0回</span><span class="rc-label">累計読了</span></div>
+        </div>
+        <nav class="menu-row">
+          <button class="menu-btn focusable" data-action="restart">もう一度</button>
+          <button class="menu-btn focusable" data-action="go-home">← 作品をえらぶ</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- せってい -->
+    <div id="settings" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="go-home">&#8592;</button>
+        <h1>せってい</h1>
+      </header>
+      <div class="content settings-content">
+        <div class="setting-row">
+          <span class="setting-label">ことばの長さ</span>
+          <div class="setting-ctrl">
+            <button class="adj-btn focusable" data-action="chunk-down">−</button>
+            <span class="setting-value" id="val-chunk">ふつう</span>
+            <button class="adj-btn focusable" data-action="chunk-up">＋</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">中心文字の強調</span>
+          <div class="setting-ctrl">
+            <button class="adj-btn wide focusable" data-action="toggle-orp" id="val-orp">ON</button>
+          </div>
+        </div>
+        <p class="settings-note">速度は読書中に ←→ でいつでも変えられます（２００〜１６００字/分）。</p>
+        <button class="menu-btn focusable" data-action="go-home">← ホームへ</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
